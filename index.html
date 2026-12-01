@@ -1,534 +1,68 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projetos Finais • Web Design Vocação 2026-2</title>
-  <meta name="description" content="Projetos finais dos jovens do curso de Web Design da Vocação.">
-  
-  <!-- Fontes externas para tipografia moderna -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
-
-  <!-- =========================================================
-       DOCUMENTAÇÃO CSS:
-       Define a paleta de cores (variáveis CSS), layout responsivo em grid,
-       estilização de cartões, botões e tipografia.
-       ========================================================= -->
-  <style>
-    :root {
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --ink: #111827;
-      --muted: #687386;
-      --line: #e5e7eb;
-      --accent: #6d4aff;
-      --accent-light: #f0efff;
-      --dark: #143270;
-      --shadow: 0 12px 30px rgba(17, 24, 39, 0.08);
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evento de IA – HDI Seguros</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --text: #1b2333;
+    --btn: #1a56db;
+    --btn-hover: #1344b0;
+    --btn-text: #ffffff;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11151f;
+      --text: #eef1f8;
+      --btn: #4c8dff;
+      --btn-hover: #6aa0ff;
+      --btn-text: #0b1020;
+      color-scheme: dark;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-
-    .container {
-      width: min(1180px, 92%);
-      margin: 0 auto;
-    }
-
-    /* --- Cabeçalho / Hero Section --- */
-    .hero {
-      background: var(--dark);
-      color: #ffffff;
-      padding-bottom: 72px;
-    }
-
-    .nav {
-      height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-    }
-
-    .brand b {
-      font-weight: 400;
-      opacity: 0.65;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: var(--accent);
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 700;
-    }
-
-    .nav-link {
-      color: #ffffff;
-      text-decoration: none;
-      opacity: 0.8;
-      font-size: 0.9rem;
-    }
-
-    .hero-content {
-      padding-top: 40px;
-    }
-
-    .eyebrow {
-      margin: 0 0 12px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #a99bff;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.5rem, 6vw, 4.8rem);
-      line-height: 1.05;
-      letter-spacing: -0.04em;
-      margin: 0;
-      max-width: 900px;
-    }
-
-    .hero h1 span {
-      opacity: 0.5;
-    }
-
-    .lead {
-      font-size: 1.08rem;
-      line-height: 1.6;
-      color: #c7ccd6;
-      max-width: 650px;
-      margin: 24px 0 36px;
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 40px;
-      flex-wrap: wrap;
-    }
-
-    .hero-stats div {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .hero-stats strong {
-      font-size: 1.5rem;
-    }
-
-    .hero-stats span {
-      font-size: 0.8rem;
-      color: #98a1b2;
-    }
-
-    /* --- Seções e Grid --- */
-    .section {
-      padding: 60px 0 20px;
-    }
-
-    .section-heading {
-      margin-bottom: 28px;
-    }
-
-    .section-heading h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 2.4rem;
-      letter-spacing: -0.04em;
-      margin: 8px 0;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 20px;
-    }
-
-    /* --- Cartões --- */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow);
-      border-color: #d8d2ff;
-    }
-
-    .top-card {
-      position: relative;
-      border-left: 5px solid var(--accent);
-    }
-
-    .rank {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-    }
-
-    .project {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin: 10px 0 6px;
-      color: var(--ink);
-    }
-
-    .student {
-      font-weight: 600;
-      color: #374151;
-      font-size: 0.95rem;
-    }
-
-    .class-badge {
-      display: inline-block;
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 4px;
-    }
-
-    .why-box {
-      font-size: 0.86rem;
-      line-height: 1.5;
-      color: #4b5563;
-      background: #f8f7ff;
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 0 8px 8px 0;
-      margin: 16px 0 0;
-    }
-
-    .why-box strong {
-      color: var(--ink);
-    }
-
-    .tag-team {
-      display: inline-flex;
-      align-self: flex-start;
-      margin-top: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: var(--accent-light);
-      color: var(--accent);
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 20px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 14px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border: 1px solid var(--line);
-      color: var(--ink);
-      background: #fff;
-      transition: background 0.15s ease;
-    }
-
-    .btn:hover {
-      background: #f9fafb;
-    }
-
-    .btn.primary {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    .btn.primary:hover {
-      background: #1f2937;
-    }
-
-    /* --- Estilos da Seção de Grupos --- */
-    .other-section {
-      border-top: 1px solid var(--line);
-      margin-top: 40px;
-    }
-
-    .members-list {
-      margin: 14px 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .members-list strong, .links-block strong {
-      display: block;
-      color: var(--ink);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-    }
-
-    .links-block {
-      border-top: 1px solid var(--line);
-      padding-top: 12px;
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .link-item {
-      font-size: 0.82rem;
-      color: var(--accent);
-      text-decoration: none;
-      padding: 6px 10px;
-      background: #f7f6ff;
-      border-radius: 6px;
-      word-break: break-all;
-    }
-
-    .link-item:hover {
-      background: #ece8ff;
-    }
-
-    .link-item.repo {
-      background: #f3f4f6;
-      color: #374151;
-    }
-
-    .link-item.repo:hover {
-      background: #e5e7eb;
-    }
-
-    footer {
-      margin-top: 80px;
-      border-top: 1px solid var(--line);
-      background: #fff;
-      padding: 30px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-  </style>
+  }
+  :root[data-theme="dark"] {
+    --bg: #11151f;
+    --text: #eef1f8;
+    --btn: #4c8dff;
+    --btn-hover: #6aa0ff;
+    --btn-text: #0b1020;
+    color-scheme: dark;
+  }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .btn {
+    display: inline-block;
+    padding: 18px 36px;
+    background: var(--btn);
+    color: var(--btn-text);
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(26, 86, 219, 0.25);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn:hover { background: var(--btn-hover); transform: translateY(-2px); }
+  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+</style>
 </head>
 <body>
-
-  <!-- =========================================================
-       DOCUMENTAÇÃO HTML:
-       Estrutura principal da página dividida em Hero, Top 11 e Grupos.
-       ========================================================= -->
-  <header class="hero">
-    <nav class="nav container">
-      <div class="brand">
-        <span class="brand-mark">V</span>
-        <span>Vocação <b>Web Design</b></span>
-      </div>
-      <a href="#projetos" class="nav-link">Ver projetos ↓</a>
-    </nav>
-
-    <div class="hero-content container">
-      <p class="eyebrow">EXPOSIÇÃO DE PROJETOS • 2026-2</p>
-      <h1>Projetos finais<br><span>que merecem ser vistos.</span></h1>
-      <p class="lead">Uma vitrine dos trabalhos desenvolvidos pelos jovens do curso de Web Design da Vocação.</p>
-      
-      <div class="hero-stats">
-        <div><strong id="topCount">0</strong><span>em destaque</span></div>
-        <div><strong id="groupsCount">0</strong><span>grupos / equipes</span></div>
-        <div><strong>HTML · CSS · JS</strong><span>tecnologias</span></div>
-      </div>
-    </div>
-  </header>
-
-  <main id="projetos" class="container">
-    
-    <!-- SEÇÃO 1: TOP 11 DESTAQUES -->
-    <section class="section">
-      <div class="section-heading">
-        <p class="eyebrow" style="color: var(--accent);">01 • DESTAQUES</p>
-        <h2>Top 11</h2>
-        <p>Projetos selecionados em destaque com os motivos de cada reconhecimento.</p>
-      </div>
-      <div id="topGrid" class="grid"></div>
-    </section>
-
-    <!-- SEÇÃO 2: GRUPOS E EQUIPES -->
-    <section class="section other-section">
-      <div class="section-heading">
-        <p class="eyebrow" style="color: var(--accent);">02 • GALERIA DE EQUIPES</p>
-        <h2>Projetos e Grupos</h2>
-        <p>Todos os grupos, integrantes e links para os projetos executáveis e repositórios.</p>
-      </div>
-      <div id="otherGrid" class="grid"></div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="container">
-      <p>Vocação • Curso de Web Design 2026-2</p>
-    </div>
-  </footer>
-
-  <!-- =========================================================
-       DOCUMENTAÇÃO JAVASCRIPT:
-       1. Importação do arquivo 'data.js' para disponibilizar os dados.
-       2. Script de leitura dos dados e geração do HTML dinâmico.
-       ========================================================= -->
-  <script src="data.js"></script>
-
-  <script>
-    // DOCUMENTAÇÃO:
-    // Função auxiliar para evitar problemas de segurança (XSS) ao inserir textos na tela.
-    function sanitize(text = '') {
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    // DOCUMENTAÇÃO: Renderiza a lista de cartões do Top 11
-    function renderTop11() {
-      const topGrid = document.getElementById('topGrid');
-      
-      // Atualiza o contador no topo da página
-      document.getElementById('topCount').textContent = top11.length;
-
-      // Mapeia os dados do array 'top11' em blocos de HTML
-      const htmlContent = top11.map(item => {
-        // Verifica se existem links disponíveis
-        const siteBtn = item.site 
-          ? `<a class="btn primary" href="${sanitize(item.site)}" target="_blank" rel="noopener">Ver projeto ↗</a>` 
-          : '';
-          
-        const githubBtn = item.github 
-          ? `<a class="btn" href="${sanitize(item.github)}" target="_blank" rel="noopener">GitHub ↗</a>` 
-          : '';
-
-        return `
-          <article class="card top-card">
-            <div class="rank">#${item.rank}</div>
-            <div class="project">${sanitize(item.project)}</div>
-            <div class="student">${sanitize(item.student)}</div>
-            <div class="class-badge">${sanitize(item.class)}</div>
-            
-            <div class="why-box">
-              <strong>Por que está no destaque?</strong><br>
-              ${sanitize(item.why)}
-            </div>
-
-            ${item.team ? '<span class="tag-team">👥 Projeto em Equipe</span>' : ''}
-
-            <div class="actions">
-              ${siteBtn}
-              ${githubBtn}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      topGrid.innerHTML = htmlContent;
-    }
-
-    // DOCUMENTAÇÃO: Renderiza a lista de cartões dos Grupos
-    function renderGroups() {
-      const otherGrid = document.getElementById('otherGrid');
-
-      // Atualiza o contador de grupos no topo da página
-      document.getElementById('groupsCount').textContent = groups.length;
-
-      // Mapeia os dados do array 'groups' em blocos de HTML
-      const htmlContent = groups.map(group => {
-        // Gera a lista de integrantes
-        const membersText = group.members.map(m => sanitize(m)).join(' · ');
-
-        // Gera a lista de links para os sites/projetos
-        const linksHTML = group.links.map(link => {
-          const [title, url] = link;
-          return `<a class="link-item" href="${sanitize(url)}" target="_blank" rel="noopener">🌐 ${sanitize(title)} ↗</a>`;
-        }).join('');
-
-        // Gera a lista de repositórios do GitHub
-        const reposHTML = group.github.map(repoUrl => {
-          const repoName = repoUrl.replace('https://github.com/', '');
-          return `<a class="link-item repo" href="${sanitize(repoUrl)}" target="_blank" rel="noopener">💻 ${sanitize(repoName)} ↗</a>`;
-        }).join('');
-
-        return `
-          <article class="card">
-            <span class="tag-team">👥 Equipe</span>
-            <div class="project">${sanitize(group.project)}</div>
-            <div class="class-badge">${sanitize(group.class)}</div>
-            
-            <div class="members-list">
-              <strong>Integrantes:</strong>
-              ${membersText}
-            </div>
-
-            <div class="links-block">
-              <strong>Projetos Executáveis:</strong>
-              ${linksHTML}
-            </div>
-
-            <div class="links-block">
-              <strong>Repositórios GitHub:</strong>
-              ${reposHTML}
-            </div>
-          </article>
-        `;
-      }).join('');
-
-      otherGrid.innerHTML = htmlContent;
-    }
-
-    // DOCUMENTAÇÃO: Executa a renderização das duas seções assim que a página é carregada
-    document.addEventListener('DOMContentLoaded', () => {
-      renderTop11();
-      renderGroups();
-    });
-  </script>
+  <a class="btn" href="https://events.teams.microsoft.com/event/587e7202-2f44-47a6-a667-3f0568c81638@ccc49165-da44-4213-b797-fb01867c9d18" target="_blank" rel="noopener noreferrer">
+    Acessar o evento de IA – HDI Seguros
+  </a>
 </body>
 </html>
